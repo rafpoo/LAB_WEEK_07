@@ -1,7 +1,12 @@
 plugins {
-    alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
-    alias(libs.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
+    alias(deps.plugins.android.application)
+    alias(deps.plugins.kotlin.android)
+    alias(deps.plugins.google.android.libraries.mapsplatform.secrets.gradle.plugin)
+}
+
+secrets {
+    propertiesFileName = "secrets.properties"
+    defaultPropertiesFileName = "local.defaults.properties"
 }
 
 android {
@@ -41,16 +46,16 @@ android {
 
 dependencies {
     implementation("com.google.android.gms:play-services-location:21.3.0")
-    implementation(libs.androidx.activity.ktx)
-    implementation(libs.androidx.fragment.ktx)
-    implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.appcompat)
-    implementation(libs.material)
-    implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.play.services.maps)
-    implementation(libs.play.services.location)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
+    implementation(deps.androidx.activity.ktx)
+    implementation(deps.androidx.fragment.ktx)
+    implementation(deps.androidx.core.ktx)
+    implementation(deps.androidx.appcompat)
+    implementation(deps.material)
+    implementation(deps.androidx.activity)
+    implementation(deps.androidx.constraintlayout)
+    implementation(deps.play.services.maps)
+    implementation(deps.play.services.location)
+    testImplementation(deps.junit)
+    androidTestImplementation(deps.androidx.junit)
+    androidTestImplementation(deps.androidx.espresso.core)
 }
