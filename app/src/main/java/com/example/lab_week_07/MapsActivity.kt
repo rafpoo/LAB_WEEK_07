@@ -84,22 +84,34 @@ class MapsActivity : AppCompatActivity(), OnMapReadyCallback {
         }
     }
 
-    @SuppressLint("MissingPermission")
     private fun getLastLocation() {
-        if (!hasLocationPermission()) return
+       if (hasLocationPermission()) {
+           try {
+               fusedLocationProviderClient.lastLocation
+                   .addOnSuccessListener { location: Location? ->
+                       location?.let {
+                           val userLocation = LatLng(location.latitude, location.longitude)
+                           updateMapLocation(userLocation)
+                           addMarkerLocation(userLocation, "Your Location")
+                       }
+                   }
+           } catch (e: SecurityException) {
+               Log.e("MapsActivity", "Security Exception : ${e.message}")
+           }
+       } else {
+           requestPermissionLauncher.launch(android.Manifest.permission.ACCESS_FINE_LOCATION)
+       }
+    }
 
-        fusedLocationClient.lastLocation
-            .addOnSuccessListener { location: Location? ->
-                if (location != null) {
-                    val currentLatLng = LatLng(location.latitude, location.longitude)
-                    mMap.addMarker(MarkerOptions().position(currentLatLng).title("You are here"))
-                    mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(currentLatLng, 15f))
-                } else {
-                    Log.w("MapsActivity", "Location is null")
-                }
-            }
-            .addOnFailureListener { e ->
-                Log.e("MapsActivity", "Error getting location: ${e.message}")
-            }
+    private fun updateMapLocation(location: LatLng) {
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location, 7f))
+    }
+
+    private fun addMarkerLocation(location: LatLng, title: String) {
+        mMap.addMarker(MarkerOptions().position(location).title(title).position(location))
+    }
+
+    private val fusedLocationProviderClient by lazy {
+        LocationServices.getFusedLocationProviderClient(this)
     }
 }
